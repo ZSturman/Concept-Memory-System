@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Concept Memory System</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.7.4/socket.io.min.js"></script>
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+    <!-- Top Controls Bar -->
+    <header id="controls">
+        <div class="control-group">
+            <span class="logo">⬡ Concept Memory</span>
+            <span class="tick-display">Tick: <span id="tick-counter">0</span></span>
+        </div>
+        <div class="control-group">
+            <select id="scenario-select">
+                <option value="">-- Scenario --</option>
+            </select>
+            <button id="btn-load" title="Load scenario">Load</button>
+            <div class="separator"></div>
+            <button id="btn-step" title="Advance one tick">Step</button>
+            <button id="btn-play" title="Start streaming">▶ Play</button>
+            <button id="btn-stop" title="Stop streaming" disabled>⏹ Stop</button>
+            <div class="separator"></div>
+            <label>Speed
+                <input type="range" id="speed-slider" min="0.1" max="2" step="0.1" value="0.5">
+                <span id="speed-label">0.5s</span>
+            </label>
+            <div class="separator"></div>
+            <button id="btn-recall-current" title="Recall using current input as cue">Recall Current</button>
+            <button id="btn-reset" title="Reset all memory">Reset</button>
+        </div>
+        <div class="control-group">
+            <span id="status-msg" class="status-msg"></span>
+        </div>
+    </header>
+
+    <!-- Main Dashboard Grid -->
+    <main id="dashboard">
+        <!-- Row 1 -->
+        <section id="panel-input" class="panel">
+            <h2>Input Features</h2>
+            <div id="input-bars" class="bar-chart"></div>
+            <div id="input-motif" class="motif-hint"></div>
+        </section>
+
+        <section id="panel-active" class="panel">
+            <h2>Active Concepts</h2>
+            <div id="active-list" class="concept-list"></div>
+        </section>
+
+        <section id="panel-detail" class="panel">
+            <h2>Concept Detail</h2>
+            <div id="detail-content" class="detail-content">
+                <p class="placeholder">Click a concept to inspect</p>
+            </div>
+        </section>
+
+        <!-- Row 2 -->
+        <section id="panel-graph" class="panel panel-wide">
+            <h2>Concept Graph</h2>
+            <svg id="graph-svg"></svg>
+        </section>
+
+        <section id="panel-episodes" class="panel">
+            <h2>Episodes</h2>
+            <div id="episode-list" class="episode-list"></div>
+        </section>
+
+        <section id="panel-recall" class="panel">
+            <h2>Recall Trace</h2>
+            <div id="recall-content" class="recall-content">
+                <p class="placeholder">No recall yet</p>
+            </div>
+            <div id="recall-cue-input" class="recall-input">
+                <label>Custom Cue (comma-separated, use ? for unknown):
+                    <input type="text" id="cue-text" placeholder="0.9,0.8,?,?,?,?,0.9,?,?,?">
+                </label>
+                <button id="btn-recall-custom">Recall</button>
+            </div>
+        </section>
+
+        <!-- Full-width bottom -->
+        <section id="panel-log" class="panel panel-full">
+            <h2>Event Log <button id="btn-clear-log" class="small-btn">Clear</button>
+                <span class="log-filters">
+                    <button class="filter-btn active" data-type="all">All</button>
+                    <button class="filter-btn" data-type="input">Input</button>
+                    <button class="filter-btn" data-type="concept_created">Created</button>
+                    <button class="filter-btn" data-type="concept_reinforced">Reinforced</button>
+                    <button class="filter-btn" data-type="association_strengthened">Assoc</button>
+                    <button class="filter-btn" data-type="episode_stored">Episode</button>
+                    <button class="filter-btn" data-type="recall">Recall</button>
+                </span>
+            </h2>
+            <div id="event-log" class="event-log"></div>
+        </section>
+    </main>
+
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/panels.js"></script>
+    <script src="/static/js/graph.js"></script>
+    <script src="/static/js/log.js"></script>
+    <script src="/static/js/recall.js"></script>
+    <script>
+        // Initialize everything after DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            App.init();
+        });
+    </script>
+</body>
+</html>
